@@ -163,10 +163,10 @@ DECL_HOOKv(GameProcess)
 extern "C" void OnModLoad()
 {
     logger->SetTag("NPCTalkAI");
-    hGTASA = aml->GetLib("libGTASA.so");
-    pGTASA = aml->GetLibAddress("libGTASA.so");
+    hGTASA = aml->GetLibHandle("libGTASA.so");
+    pGTASA = aml->GetLib("libGTASA.so");
 
-    if (!hGTASA) {
+    if (!hGTASA || !pGTASA) {
         logger->Error("libGTASA.so not found!");
         return;
     }
