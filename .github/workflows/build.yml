@@ -1,0 +1,33 @@
+name: Build AML Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch AML mod folder
+        run: |
+          git clone --depth 1 https://github.com /tmp/aml
+          cp -r /tmp/aml/mod ./mod
+
+      - name: Setup NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25c
+
+      - name: Build with ndk-build
+        run: ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk NDK_APPLICATION_MK=Application.mk
+
+      - name: Upload compiled .so libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-mod-so
+          path: libs/**/*.so
