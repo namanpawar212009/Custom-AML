@@ -15,7 +15,7 @@ jobs:
 
       - name: Fetch AML mod folder
         run: |
-          git clone --depth 1 https://github.com /tmp/aml
+          git clone --depth 1 https://github.com/RusJJ/AndroidModLoader.git /tmp/aml
           cp -r /tmp/aml/mod ./mod
           
 
